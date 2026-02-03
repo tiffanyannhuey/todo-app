@@ -12,6 +12,11 @@ body {
     justify-content: center;
     align-items: center;
     padding: 20px;
+    transition: background 0.3s ease;
+}
+
+body.dark-theme {
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
 }
 
 .container {
@@ -21,6 +26,13 @@ body {
     padding: 30px;
     max-width: 500px;
     width: 100%;
+    transition: background 0.3s ease, color 0.3s ease;
+}
+
+body.dark-theme .container {
+    background: #0f3460;
+    color: #e0e0e0;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7);
 }
 
 h1 {
@@ -28,6 +40,10 @@ h1 {
     margin-bottom: 30px;
     text-align: center;
     font-size: 28px;
+}
+
+body.dark-theme h1 {
+    color: #e0e0e0;
 }
 
 .input-section {
@@ -45,8 +61,18 @@ h1 {
     transition: border-color 0.3s ease;
 }
 
+body.dark-theme #todoInput {
+    background: #1a1a2e;
+    color: #e0e0e0;
+    border-color: #444;
+}
+
 #todoInput:focus {
     outline: none;
+    border-color: #667eea;
+}
+
+body.dark-theme #todoInput:focus {
     border-color: #667eea;
 }
 
@@ -87,8 +113,18 @@ h1 {
     transition: all 0.3s ease;
 }
 
+body.dark-theme .todo-item {
+    background: #1a1a2e;
+    border-left-color: #667eea;
+}
+
 .todo-item:hover {
     background: #f0f0f0;
+    transform: translateX(5px);
+}
+
+body.dark-theme .todo-item:hover {
+    background: #16213e;
     transform: translateX(5px);
 }
 
@@ -107,6 +143,10 @@ h1 {
     word-wrap: break-word;
     cursor: pointer;
     user-select: none;
+}
+
+body.dark-theme .todo-text {
+    color: #e0e0e0;
 }
 
 .delete-btn {
@@ -137,6 +177,38 @@ h1 {
     display: none;
 }
 
+body.dark-theme .empty-message {
+    color: #666;
+}
+
 .empty-message.show {
     display: block;
+}
+
+.theme-toggle {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    background: #667eea;
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 50px;
+    height: 50px;
+    font-size: 24px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.theme-toggle:hover {
+    transform: scale(1.1);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.3);
+}
+
+body.dark-theme .theme-toggle {
+    background: #667eea;
 }
